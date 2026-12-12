@@ -10,7 +10,7 @@ Soft colors, flexible callouts, and styled Bases. A practical remix of [Chime](h
 - Adds inactive-pane dimming, hover-expanding ribbon, dark-mode media dimming, list and outline threading, seamless embeds, and banners.
 - Builds in list grids/cards, tree lists, floating and multi-column callouts, alternate checkboxes, and priority tags.
 - Adds styling for Bases, Commander, Calendar, and Kanban.
-- Removes Chime's legacy layouts, background images, `wiki-page`, `novel`, outdated color schemes, Page Gallery, and other obsolete plugin rules.
+- Removes Chime’s legacy layouts, background images, `wiki-page`, `novel`, outdated color schemes, Page Gallery, and other obsolete plugin rules.
 - Everything else is labeled under `Obsidian Settings → Style Settings → Sea Slug`.
 - See [Documentation](https://share.note.sx/93dfz98e) for note previews and additional guidance.
 
@@ -38,16 +38,16 @@ Color scheme details are available [here](https://share.note.sx/rweityn2).
 
 ### Page Classes
 
-Add these under the note's `cssclasses` property.
+Add these under the note’s `cssclasses` property.
 
-| Use      | Classes                                                                                 |
-| -------- | --------------------------------------------------------------------------------------- |
-| Width    | `width-800`, `width-900`, `width-1000`, `width-1200`, `width-1600`            |
-| Cleanup  | `no-backlinks`, `no-count`, `no-fold`, `clean-embed`                            |
-| Banners  | `banner`, `banner-fade`                                                             |
+| Use      | Classes                                                                                                                    |
+| -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Width    | `width-800`, `width-900`, `width-1000`, `width-1200`, `width-1600`                                                         |
+| Cleanup  | `no-backlinks`, `no-count`, `no-fold`, `clean-embed`, `no-properties`                                                      |
+| Banners  | `banner`, `banner-fade`                                                                                                    |
 | Bases    | `no-head`, `center-card`, `no-fade`, `no-group`, `frameless-cards`, `mailbox-cards`, `pcbox`, `musicshelf`, `washi-kanban` |
-| Text     | `colorful-headings`, `colorful-headings-alt`, `underlined-highlight`              |
-| Headings | `h1-center`–`h6-center`, `h1-bottom-border`–`h6-bottom-border`                |
+| Text     | `colorful-headings`, `colorful-headings-alt`, `underlined-highlight`                                                       |
+| Headings | `h1-center`–`h6-center`, `h1-bottom-border`–`h6-bottom-border`                                                             |
 
 `aside-left` and `aside-right` are HTML element classes for margin notes, not page classes.
 
