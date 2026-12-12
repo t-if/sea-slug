@@ -134,6 +134,8 @@ body {
   border-bottom: none;
 }
 
+/* stylelint-disable selector-not-notation -- Separate exclusions preserve control specificity. */
+
 /* Give ribbon actions the same quiet resting state as other sidebar controls. */
 
 body:not(.is-mobile):not(.hide-buttons):not(.hover-expand-ribbon) .workspace-ribbon:is(.mod-left, .mod-primary) :is(.side-dock-ribbon-action, .sidebar-toggle-button:is(.mod-primary, .mod-left:not(.mod-secondary))) {
@@ -451,6 +453,8 @@ body.is-mobile:not(.hide-tabs):not(.ultra-focus) .workspace-tab-header-container
 body.is-mobile:not(.hide-tabs):not(.ultra-focus) .workspace-tab-header-container:is(:hover, :focus-within) {
   opacity: 1;
 }
+
+/* stylelint-enable selector-not-notation */
 
 /* folder icons */
 
@@ -868,6 +872,12 @@ body:not(.file-icon-remove).colorful-folder .nav-folder.mod-root>.nav-folder-tit
 .hide-vault .workspace-sidedock-vault-profile,
 body.hide-vault:not(.is-mobile) .workspace-split:is(.mod-primary-split, .mod-left-split:not(.mod-secondary-split)) .workspace-sidedock-vault-profile {
   display: none;
+}
+
+/* Hides properties in reading mode */
+
+.no-properties {
+  --metadata-display-reading: none;
 }
 
 /* ------ focus mode ------ */
@@ -1492,7 +1502,9 @@ img[alt*="right"] {
 body.theme-dark.dim-images-dark :is(
 .markdown-rendered img:not(.emoji),
 .markdown-source-view.mod-cm6 img:not(.emoji),
-.workspace-leaf-content[data-type="image"] img
+.workspace-leaf-content[data-type="image"] img,
+.bases-cards-cover,
+.bases-kanban-card-cover
 ) {
   filter: brightness(0.7);
   transition: filter 180ms ease;
@@ -1501,7 +1513,9 @@ body.theme-dark.dim-images-dark :is(
 body.theme-dark.dim-images-dark :is(
 .markdown-rendered img:not(.emoji),
 .markdown-source-view.mod-cm6 img:not(.emoji),
-.workspace-leaf-content[data-type="image"] img
+.workspace-leaf-content[data-type="image"] img,
+.bases-cards-cover,
+.bases-kanban-card-cover
 ):hover {
   filter: brightness(0.85);
 }
@@ -1519,12 +1533,6 @@ body.theme-dark.dim-pdfs-dark .pdfViewer:hover {
 
 .mermaid {
   text-align: center;
-}
-
-/* Resize Mermaid flowcharts to fit page width */
-
-.markdown-rendered .mermaid > svg {
-  max-width: 100%;
 }
 
 /* ---------- banners ---------- */
@@ -1785,21 +1793,21 @@ body {
 .fade-bases-header .bases-header {
   opacity: 0;
   margin-bottom: -2.3rem;
-}
 
-.fade-bases-header .bases-header:hover {
-  opacity: 1;
-  margin-bottom: 0;
-  transition: opacity linear .3s;
+  &:hover {
+    opacity: 1;
+    margin-bottom: 0;
+    transition: opacity linear .3s;
+  }
 }
 
 .bases-embed .bases-cards-items {
   opacity: 0.6;
   transition: opacity 0.3s ease-in-out;
-}
 
-.bases-embed .bases-cards-items:hover {
-  opacity: 1;
+  &:hover {
+    opacity: 1;
+  }
 }
 
 /* Surface separation without an outline, shared by Cards and Kanban. */
@@ -1815,7 +1823,7 @@ body {
   --gastrodon-card-shadow-hover: 0 3px 6px rgb(0 0 0 / 20%), 0 10px 20px rgb(0 0 0 / 18%);
 }
 
-/* Default Cards share Kanban's elevation; custom card views opt out. */
+/* Default Card view */
 body {
   --bases-cards-border: none;
   --bases-cards-background: var(--gastrodon-card-surface);
@@ -2632,388 +2640,185 @@ Author: ElsaTam (Kapirklaa in Discord) */
   background: none;
 
   /* main callout */
-  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5361595" r="7.7601452" style="stroke-width:1.5"/><polyline points="12 6 12 12 16 14" transform="matrix(0.77601453,0,0,0.77601453,2.6878256,0.22398547)"/><circle cx="12.092106" cy="20.717064" r="1" /><circle cx="19.092106" cy="20.717064" r="1"/><circle cx="5.0921063" cy="20.717064" r="1"/><path style="stroke-width:1.5;" d="M 5.0921062,20.717063 H 19.092106"/></svg>';
+  --callout-icon: lucide-clock;
   --callout-blend-mode: normal;
   --callout-border-width: 1px;
   --callout-padding: var(--size-4-2);
+  --callout-content-indent: 0;
+  --timeline-gap: 1.55rem;
+  --timeline-line: color-mix(in oklch, var(--callout-color) 42%, transparent);
+  --timeline-marker: 0.7em;
 
-  /* grid */
-  --col-gap: 0px;
-  --row-gap: 0px;
-
-  /* line */
-  --line-thickness: 3px;
-  --line-color: color-mix(in oklch, var(--callout-color) 55%, transparent);
-  --line-fade-width: 50px;
-
-  /* cards */
-  --card-border-width: 5px;
-  --card-border-opacity: 1;
-  --card-padding: var(--size-4-3);
-  --card-shadow-offset: 4px;
-  --card-shadow-blur: 8px;
-  --card-shadow-overflow: calc(var(--card-shadow-offset) + var(--card-shadow-blur));
-
-  /* bullet */
-  --bullet-size: 10px;
-  --bullet-numbered-size: 20px;
-  --bullet-radius: 50%;
-  --bullet-color: var(--background-primary);
-  --bullet-border-width: 2px;
-  --bullet-border-color: var(--line-color);
-
-  /* segment */
-  --segment-border-color: var(--line-color);
-
-  /* for nested elements */
-  .callout {
-    --bullet-border-color: var(--callout-color);
-    --segment-border-color: var(--callout-color);
-  }
-
-  --blockquote-border-thickness: 0;
-}
-
-.callout[data-callout="timeline"][data-callout-metadata~="horizontal"] {
-  --cards-width: 300px;
-  --cards-height: 200px;
-}
-
-/* General styling */
-
-.callout[data-callout="timeline"] {
-  background: none;
-
-  .callout-icon svg {
-    fill: none;
-  }
-
-  .callout-title {
-    margin-bottom: 0;
-  }
+  container: timeline / inline-size;
 
   > .callout-content {
     display: grid;
     position: relative;
-    padding: 0;
+    padding: 0.5em 0;
+    gap: 0.75em;
+    counter-reset: timeline;
 
-    /* for any child */
     > * {
-      box-shadow: var(--card-shadow-offset) var(--card-shadow-offset) var(--card-shadow-blur) rgb(0 0 0 / 40%);
-      padding: var(--card-padding);
+      position: relative;
+      min-width: 0;
+      margin: 0;
+      padding: 0.7em 0.9em;
+      overflow: visible;
+      overflow-wrap: anywhere;
+      border: 1px solid color-mix(in oklch, var(--callout-color) 20%, transparent);
+      border-radius: var(--radius-m);
+      background: linear-gradient(135deg,
+        color-mix(in oklch, var(--callout-color) 13%, transparent),
+        color-mix(in oklch, var(--callout-color) 5%, transparent));
+      box-shadow: 0 2px 8px color-mix(in oklch, var(--callout-color) 12%, transparent);
+
+      &::after {
+        content: "";
+        position: absolute;
+        box-sizing: border-box;
+        width: var(--timeline-marker);
+        height: var(--timeline-marker);
+        border-radius: 50%;
+        border: 2px solid var(--callout-color);
+        background: var(--background-primary);
+        display: grid;
+        place-items: center;
+      }
     }
 
-    /* for callout children */
-    > .callout {
-      --callout-title-size: 0.8em;
-
+    > .callout > .callout-title {
+      color: color-mix(in oklch, var(--callout-color) 62%, var(--text-normal));
       padding: 0;
-
-      .callout-title {
-        justify-content: flex-end;
-        padding: 0;
-      }
-
-      > .callout-content {
-        padding: 0 var(--card-padding) var(--card-padding) var(--card-padding);
-        flex-grow: 1;
-      }
     }
 
-    /* for non callout children */
-    > :not(.callout) {
-      background-color: color-mix(in oklch, var(--callout-color) 10%, transparent);
-    }
+    > .callout > .callout-content {
+      padding: 0.3em 0 0;
 
-    /* for paragraphs (indirect */
-    p:first-child {
-      margin-top: 0;
+      > :first-child { margin-top: 0; }
+      > :last-child { margin-bottom: 0; }
     }
+  }
 
-    p:last-child {
-      margin-bottom: 0;
-    }
+  &[data-callout-metadata~="numbered"] > .callout-content > :not(.callout[data-callout-metadata~="skip"])::after {
+    --timeline-marker: 2em;
+
+    counter-increment: timeline;
+    content: counter(timeline);
+    background: color-mix(in oklch, var(--callout-color) 18%, var(--background-primary));
+    color: var(--text-normal);
+    border-width: 1px;
+    font-size: 0.8em;
+    font-weight: var(--font-semibold);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Bullets style */
-
-.callout[data-callout="timeline"] > .callout-content > *::after {
-  content: "";
-  width: var(--bullet-size);
-  height: var(--bullet-size);
-  border-radius: var(--bullet-radius);
-  background-color: var(--bullet-color);
-  border: var(--bullet-border-width) solid var(--bullet-border-color);
-  position: absolute;
-}
-
-/* Segment style */
-
-.callout[data-callout="timeline"] > .callout-content > *::before {
-  content: "";
-  background-color: var(--segment-border-color);
-  position: absolute;
-}
-
-/* Vertical timeline (default) */
-
+/* Alternate around a continuous rail. Keep the markers clear of card edges. */
 .callout[data-callout="timeline"]:not([data-callout-metadata~="horizontal"]) > .callout-content {
-  grid-template-columns: 1fr var(--line-thickness) 1fr;
-  grid-auto-columns: max-content;
-  column-gap: var(--col-gap);
-  padding-right: var(--card-shadow-overflow);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(2 * var(--timeline-gap));
   align-items: center;
 
-  /* prevent vertical stretching, and center */
-
-  /* background vertical line */
-  &::after {
+  &::before {
     content: "";
-    grid-column: 2;
-    grid-row: 1 / span 100;
-    background-color: var(--line-color);
-    mask-image: linear-gradient(
-                  to bottom,
-                  transparent,
-    #000 var(--line-fade-width),
-    #000 calc(100% - var(--line-fade-width)),
-                  transparent
-              );
-    mask-size: 100%;
-    mask-position: center;
-    mask-repeat: no-repeat;
-    align-self: stretch;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - 1px);
+    width: 2px;
+    background: linear-gradient(transparent, var(--timeline-line) 1.5em,
+      var(--timeline-line) calc(100% - 1.5em), transparent);
   }
 
-  /* Second element, shifted */
-  > *:nth-child(2) {
-    grid-row: 2/4;
-  }
-
-  /* Any direct child */
   > * {
     grid-row: span 2;
-
-    /* span two rows */
-    margin-right: 0;
-    margin-left: 0;
-    position: relative;
-    overflow: visible;
-
-    /* needed for the shadow */
-    z-index: 1;
-  }
-
-  /* Left column blocks */
-  > *:nth-child(odd) {
     grid-column: 1;
-    border-right: var(--card-border-width) solid color-mix(in oklch, var(--callout-color) calc(var(--card-border-opacity) * 100%), transparent);
 
     &::after {
-      right: var(--shift-bullet);
-    }
-
-    &::before {
-      right: var(--shift-segment);
+      top: 50%;
+      transform: translateY(-50%);
+      inset-inline-end: calc(-1px - var(--timeline-gap) - var(--timeline-marker) / 2);
     }
   }
 
-  /* Right column blocks */
-  > *:nth-child(even) {
-    grid-column: 3;
-    border-left: var(--card-border-width) solid color-mix(in oklch, var(--callout-color) calc(var(--card-border-opacity) * 100%), transparent);
+  > :nth-child(2) {
+    grid-row: 2 / 4;
+  }
+
+  > :nth-child(even) {
+    grid-column: 2;
 
     &::after {
-      left: var(--shift-bullet);
+      inset-inline: calc(-1px - var(--timeline-gap) - var(--timeline-marker) / 2) auto;
     }
+  }
+
+  @container timeline (width < 34em) {
+    padding-inline-start: calc(1em + var(--timeline-gap));
+    grid-template-columns: minmax(0, 1fr);
 
     &::before {
-      left: var(--shift-segment);
+      inset-inline-start: calc(1em - 1px);
     }
-  }
 
-  /* bullet */
-  > *::after {
-    top: calc(50% - var(--bullet-size) * 0.5 - var(--bullet-border-width));
+    > :nth-child(n) {
+      grid-area: auto / 1;
 
-    --shift-bullet: calc(-1 * (
-                var(--bullet-size) * 0.5
-              + var(--bullet-border-width)
-              + var(--col-gap)
-              + var(--card-border-width)
-              + var(--line-thickness) * 0.5
-          ));
-  }
-
-  /* segment */
-  > *::before {
-    height: var(--line-thickness);
-    width: var(--col-gap);
-    top: calc(50% - var(--line-thickness) * 0.5);
-
-    --shift-segment: calc(-1 * (
-                var(--col-gap)
-              + var(--card-border-width)
-          ));
+      &::after {
+        inset-inline: calc(-1px - var(--timeline-gap) - var(--timeline-marker) / 2) auto;
+      }
+    }
   }
 }
 
-/* Horizontal timeline */
-
+/* Horizontal timelines scroll within the note. */
 .callout[data-callout="timeline"][data-callout-metadata~="horizontal"] > .callout-content {
-  grid-template-rows: auto var(--line-thickness) auto;
-  grid-auto-rows: max-content;
-  grid-auto-columns: minmax(auto, 1fr);
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  grid-auto-columns: min(10em, 42cqi);
+  row-gap: calc(2 * var(--timeline-gap));
   overflow-x: auto;
+  padding-block: 0.75em;
 
-  --padding-bottom: var(--card-shadow-overflow);
+  > * {
+    grid-column: span 2;
+    grid-row: 1;
+    align-self: end;
 
-  padding-bottom: var(--padding-bottom);
-  row-gap: var(--row-gap);
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline: calc(25% - 0.25em);
+      bottom: calc(-2px - var(--timeline-gap));
+      height: 2px;
+      background: var(--timeline-line);
+    }
 
-  /* horizontal line */
-  &::after {
-    content: "";
-    grid-row: 2;
-    grid-column: 1 / span 100;
-    background-color: var(--line-color);
-    mask-image: linear-gradient(
-                  to right,
-                  transparent,
-    #000 var(--line-fade-width),
-    #000 calc(100% - var(--line-fade-width)),
-                  transparent
-              );
-    mask-size: 100% 100%;
-    mask-position: center;
-    mask-repeat: no-repeat;
+    &::after {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(-1px - var(--timeline-gap) - var(--timeline-marker) / 2);
+    }
   }
 
-  /* Second element, shifted */
-  > *:nth-child(2) {
+  > :nth-child(2) {
     grid-column: 2 / 4;
   }
 
-  /* Any direct child */
-  > * {
-    grid-column: span 2;
-
-    /* span two columns */
-    margin-top: 0;
-    margin-bottom: 0;
-    position: relative;
-    overflow: visible;
-    margin-right: var(--col-gap);
-    width: var(--cards-width);
-    z-index: 1;
-
-    &.callout {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .callout-content {
-      height: 100%;
-      overflow: auto;
-    }
-  }
-
-  /* Top row blocks */
-  > *:nth-child(odd) {
-    grid-row: 1;
-    border-bottom: var(--card-border-width) solid color-mix(in oklch, var(--callout-color) calc(var(--card-border-opacity) * 100%), transparent);
-    align-self: flex-end;
-
-    &::after {
-      bottom: var(--shift-bullet);
-    }
+  > :nth-child(even) {
+    grid-row: 2;
+    align-self: start;
 
     &::before {
-      bottom: var(--shift-segment);
+      bottom: auto;
+      top: calc(-2px - var(--timeline-gap));
     }
-
-    /* Inverse title/content of callouts */
-    &.callout {
-      flex-direction: column-reverse;
-
-      .callout-fold {
-        transform: scaleY(-1);
-      }
-    }
-
-    &.callout.is-collapsed {
-      align-self: flex-end;
-    }
-
-    /* Prevent stretching when collapsed */
-  }
-
-  /* Bottom row blocks */
-  > *:nth-child(even) {
-    grid-row: 3;
-    border-top: var(--card-border-width) solid color-mix(in oklch, var(--callout-color) calc(var(--card-border-opacity) * 100%), transparent);
-    align-self: flex-start;
 
     &::after {
-      top: var(--shift-bullet);
+      bottom: auto;
+      top: calc(-1px - var(--timeline-gap) - var(--timeline-marker) / 2);
     }
-
-    &::before {
-      top: var(--shift-segment);
-    }
-
-    &.callout.is-collapsed {
-      align-self: flex-start;
-    }
-
-    /* Prevent stretching when collapsed */
   }
-
-  /* bullet */
-  > *::after {
-    left: calc(50% - var(--bullet-size) * 0.5 - var(--bullet-border-width));
-
-    --shift-bullet: calc(-1 * (
-              var(--bullet-size) * 0.5
-              + var(--bullet-border-width)
-              + var(--row-gap)
-              + var(--card-border-width)
-          ));
-  }
-
-  /* segment */
-  > *::before {
-    width: var(--line-thickness);
-    height: var(--col-gap);
-    left: calc(50% - var(--line-thickness) * 0.5);
-
-    --shift-segment: calc(-1 * (
-                var(--row-gap)
-                + var(--card-border-width)
-          ));
-  }
-}
-
-/* Numbered timelines */
-
-.callout[data-callout="timeline"][data-callout-metadata~="numbered"] > .callout-content {
-  counter-reset: bullet;
-}
-
-.callout[data-callout="timeline"][data-callout-metadata~="numbered"] > .callout-content > .callout:not([data-callout-metadata~="skip"])::after,
-.callout[data-callout="timeline"][data-callout-metadata~="numbered"] > .callout-content > :not(.callout)::after {
-  --bullet-size: var(--bullet-numbered-size);
-  --bullet-color: var(--bullet-border-color);
-
-  counter-increment: bullet;
-  content: counter(bullet);
-  display: flex;
-  justify-content: center;
-  font-size: calc(var(--bullet-size) - var(--bullet-border-width));
-  line-height: 1;
-  color: var(--color-base-00);
-  font-weight: var(--font-bold);
 }
 
 /* GPLv3 license
@@ -3126,10 +2931,11 @@ Author: ElsaTam (Kapirklaa in Discord) */
   justify-content: center;
 }
 
-/* No icon */
-
-.callout[data-callout-metadata~="no-icon"] > .callout-title > .callout-icon {
-  display: none;
+/* Obsidian 1.16 reserves space for the icon even when hidden. */
+.callout:is([data-callout-metadata~="no-icon"], [data-callout-metadata~="no-title"],
+  [data-callout-metadata~="blank"], [data-callout="polaroid"]),
+.callout[data-callout="email"] > .callout-content > .callout {
+  --callout-content-indent: 0;
 }
 
 /* polaroid */
@@ -4824,7 +4630,7 @@ body.outline-threading .workspace-leaf-content[data-type="outline"] .tree-item-i
 body.outline-threading .workspace-leaf-content[data-type="outline"] .tree-item-icon::before {
   content: "";
   position: absolute;
-  left: 8px;
+  left: 3px;
   top: 50%;
   z-index: 10;
   width: var(--size-4-2);
@@ -4872,6 +4678,10 @@ body.outline-threading .workspace-leaf-content[data-type="outline"] :is(.tree-it
   margin-left: 0;
   padding-left: 28px;
   border-left: none;
+}
+
+body.outline-threading .workspace-leaf-content[data-type="outline"] .tree-item.is-collapsed > .tree-item-self .tree-item-icon::before {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-muted) 12%, transparent);
 }
 
 /* ==========================================================================
@@ -5849,8 +5659,28 @@ body {
 }
 
 /* ==========================================================================
-   SECTION 11 — Calendar and Commander integrations
+   SECTION 11 — Plugin integrations
    ========================================================================== */
+
+/* Graph view */
+
+body {
+  --graph-text: var(--text-muted);
+  --graph-node: color-mix(in srgb, var(--text-muted) 55%, var(--color-accent));
+  --graph-node-unresolved: var(--text-faint);
+  --graph-node-focused: var(--color-accent);
+  --graph-node-tag: var(--color-green);
+  --graph-node-attachment: var(--color-yellow);
+  --graph-line: color-mix(in srgb, var(--text-muted) 32%, var(--background-secondary));
+}
+
+body .graph-view.color-fill-highlight {
+  color: var(--color-accent);
+}
+
+body .graph-view.color-line-highlight {
+  color: color-mix(in srgb, var(--color-accent) 80%, var(--text-muted));
+}
 
 /* calendar plugin */
 
@@ -6490,6 +6320,12 @@ settings:
         type: class-toggle
         default: false
     -
+        id: no-fade
+        title: Solid Bases Cards
+        description: Make all Bases cards fully opaque.
+        type: class-toggle
+        default: false
+    -
         id: dim-images-dark
         title: Dim Images in Dark Mode
         description: Reduce image brightness, then brighten images slightly on hover.
@@ -6553,6 +6389,7 @@ settings:
   pre.frontmatter {
     display: none;
   }
+
   .markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered a.internal-link {
     color: #000;
     text-decoration: none;
@@ -6624,8 +6461,20 @@ settings:
     display: none;
   }
 
-  .markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered ul {
-    list-style-type: circle;
+  .markdown-rendered .pele-zoom {
+    display: none;
+  }
+
+  .markdown-rendered ul,
+  .markdown-rendered li li ul,
+  .markdown-rendered li li li li ul {
+    --print-bullet-fill: #000;
+  }
+
+  .markdown-rendered li ul,
+  .markdown-rendered li li li ul,
+  .markdown-rendered li li li li li ul {
+    --print-bullet-fill: transparent;
   }
 
   .markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered ul ul,
@@ -6714,8 +6563,11 @@ settings:
     border-color: #666;
   }
 
-  .markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered .list-bullet::after {
-    background-color: #000;
+  .markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered ul > li > .list-bullet::after {
+    border: 1px solid #000;
+    border-radius: 50%;
+    background-color: var(--print-bullet-fill, #000);
+    print-color-adjust: exact;
   }
 
   /* Replace Obsidian's dark-mode inversion with an actual grayscale diagram. */
@@ -6768,6 +6620,7 @@ settings:
     clear: right;
     margin-left: var(--float-inline-margin);
   }
+
   .callout[data-callout="polaroid"] {
     border: 1px solid #d3d3d3;
   }
