@@ -43,7 +43,7 @@ Add these under the note’s `cssclasses` property.
 | Use      | Classes                                                                                                                    |
 | -------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Width    | `width-800`, `width-900`, `width-1000`, `width-1200`, `width-1600`                                                         |
-| Cleanup  | `no-backlinks`, `no-count`, `no-fold`, `clean-embed`, `no-properties`                                                      |
+| Cleanup  | `no-backlinks`, `no-count`, `no-fold`, `no-properties`, `clean-embed`                                                      |
 | Banners  | `banner`, `banner-fade`                                                                                                    |
 | Bases    | `no-head`, `center-card`, `no-fade`, `no-group`, `frameless-cards`, `mailbox-cards`, `pcbox`, `musicshelf`, `washi-kanban` |
 | Text     | `colorful-headings`, `colorful-headings-alt`, `underlined-highlight`                                                       |
