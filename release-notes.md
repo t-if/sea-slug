@@ -1,8 +1,1 @@
-- Added graph view colors that follow the active palette.
-- Added dark-mode image dimming for Bases cards and Kanban.
-- Improved outline threading and collapsed indicators.
-- Added alternating solid and hollow bullets in print export.
-- Redesigned timeline callouts.
-- Added no-properties cssclass and Solid Bases Cards setting.
-- Removed the redundant Mermaid width constraint (now handled by Pele).
-- Made compatibility adjustments for Obsidian 1.16’s callout indentation changes.
+- Fixed dim images in dark mode.

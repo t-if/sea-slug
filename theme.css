@@ -1506,7 +1506,7 @@ body.theme-dark.dim-images-dark :is(
 .bases-cards-cover,
 .bases-kanban-card-cover
 ) {
-  filter: brightness(0.7);
+  filter: var(--musicshelf-filter, brightness(0.7));
   transition: filter 180ms ease;
 }
 
@@ -1517,7 +1517,7 @@ body.theme-dark.dim-images-dark :is(
 .bases-cards-cover,
 .bases-kanban-card-cover
 ):hover {
-  filter: brightness(0.85);
+  filter: var(--musicshelf-filter, brightness(0.85));
 }
 
 body.theme-dark.dim-pdfs-dark .pdfViewer {
@@ -2372,6 +2372,10 @@ body {
 
 :is(.workspace-leaf:has([aria-label*="Music"]), .musicshelf) .bases-cards-item {
   border: none;
+
+  /* Keep layout containment but let the record extend beyond the sleeve. */
+  contain: size layout style;
+  overflow: visible;
 }
 
 /* The Album Cover Container */
@@ -2390,6 +2394,25 @@ body {
   transition: transform 0.2s ease;
   background-color: var(--background-secondary);
   aspect-ratio: 1 / 1;
+}
+
+/* Filtering the sleeve flattens preserve-3d and puts the vinyl in front. */
+body.theme-dark.dim-images-dark :is(.workspace-leaf:has([aria-label*="Music"]), .musicshelf) .bases-cards-cover {
+  --musicshelf-filter: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-color: rgb(0 0 0 / 30%);
+    transition: background-color 180ms ease;
+  }
+
+  &:hover::after {
+    background-color: rgb(0 0 0 / 15%);
+  }
 }
 
 /* The Vinyl Record */
