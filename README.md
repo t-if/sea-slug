@@ -23,10 +23,10 @@ Color scheme details are available [here](https://share.note.sx/rweityn2).
 | West Sea                    | ![](palettes/west-sea-light.png)    | ![](palettes/west-sea-dark.png)    | 💗         |
 | East Sea                    | ![](palettes/east-sea-light.png)    | ![](palettes/east-sea-dark.png)    | 🌎         |
 | Sendoff                     | ![](palettes/sendoff-light.png)     | ![](palettes/sendoff-dark.png)     | 🚬         |
-| Sunyshore                   | ![](palettes/sunyshore-light.png)   | ![](palettes/sunyshore-dark.png)   | ⭐          |
+| Sunyshore                   | ![](palettes/sunyshore-light.png)   | ![](palettes/sunyshore-dark.png)   | ⭐         |
 | Verity                      | ![](palettes/verity-light.png)      | ![](palettes/verity-dark.png)      | 🍃         |
-| Amity (Solarized)           | ![](palettes/amity-light.png)       | ![](palettes/amity-dark.png)       | ☀️         |
-| Coronet (Nord)              | ![](palettes/coronet-light.png)     | ![](palettes/coronet-dark.png)     | ❄️         |
+| Amity (Solarized)           | ![](palettes/amity-light.png)       | ![](palettes/amity-dark.png)       | ☀️       |
+| Coronet (Nord)              | ![](palettes/coronet-light.png)     | ![](palettes/coronet-dark.png)     | ❄️       |
 | Underground (Gruvbox)       | ![](palettes/underground-light.png) | ![](palettes/underground-dark.png) | 🪐         |
 | Ironworks (Obsidian)        | ![](palettes/ironworks-light.png)   | ![](palettes/ironworks-dark.png)   | 🌼         |
 | Windworks (Accent Reactive) | ![](palettes/windworks-light.png)   | ![](palettes/windworks-dark.png)   | 🌼         |
@@ -40,14 +40,14 @@ Color scheme details are available [here](https://share.note.sx/rweityn2).
 
 Add these under the note’s `cssclasses` property.
 
-| Use      | Classes                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Width    | `width-800`, `width-900`, `width-1000`, `width-1200`, `width-1600`                                                         |
-| Cleanup  | `no-backlinks`, `no-count`, `no-fold`, `no-properties`, `clean-embed`                                                      |
-| Banners  | `banner`, `banner-fade`                                                                                                    |
+| Use      | Classes                                                                                                                                      |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Width    | `width-800`, `width-900`, `width-1000`, `width-1200`, `width-1600`                                                                 |
+| Cleanup  | `no-backlinks`, `no-count`, `no-fold`, `no-properties`, `clean-embed`                                                              |
+| Banners  | `banner`, `banner-fade`                                                                                                                  |
 | Bases    | `no-head`, `center-card`, `no-fade`, `no-group`, `frameless-cards`, `mailbox-cards`, `pcbox`, `musicshelf`, `washi-kanban` |
-| Text     | `colorful-headings`, `colorful-headings-alt`, `underlined-highlight`                                                       |
-| Headings | `h1-center`–`h6-center`, `h1-bottom-border`–`h6-bottom-border`                                                             |
+| Text     | `colorful-headings`, `colorful-headings-alt`, `underlined-highlight`                                                                   |
+| Headings | `h1-center`–`h6-center`, `h1-bottom-border`–`h6-bottom-border`                                                                     |
 
 `aside-left` and `aside-right` are HTML element classes for margin notes, not page classes.
 
@@ -68,8 +68,8 @@ cssclasses: [pcbox, no-fade]
 
 #### Base Styles
 
-| View   | Class             | Effect                                                                                                   | Appearance                                                                                           |
-| ------ | ----------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| View   | Class               | Effect                                                                                                   | Appearance                                                                                           |
+| ------ | ------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Card   | `pcbox`           | Collection cards with centered titles and a gentle hover lift.                                           | ![pcbox](assets/cssclass-preview/westsea-pcbox-light.png)                                            |
 | Card   | `musicshelf`      | Album-style covers with a vinyl record behind them; configure an image/cover property in the Cards view. | ![musicshelf](assets/cssclass-preview/westsea-musicshelf-light.png)                                  |
 | Card   | `mailbox-cards`   | Airmail cards with hidden property labels; stays fully opaque. See the property names below.             | ![mailbox-cards](assets/cssclass-preview/westsea-mailboxcards-light.png)                             |
@@ -78,12 +78,12 @@ cssclasses: [pcbox, no-fade]
 
 #### Base Cleanup Classes
 
-| Class         | Effect                                                                |
-| ------------- | --------------------------------------------------------------------- |
-| `no-fade`     | Keeps embedded Card view fully opaque without hovering.               |
-| `no-group`    | Hides group property label and column count.                          |
+| Class           | Effect                                                                 |
+| --------------- | ---------------------------------------------------------------------- |
+| `no-fade`     | Keeps embedded Card view fully opaque without hovering.                |
+| `no-group`    | Hides group property label and column count.                           |
 | `no-head`     | Hides the embedded Base’s toolbar, header, and group property labels. |
-| `center-card` | Centers titles in Card and Kanban views.                              |
+| `center-card` | Centers titles in Card and Kanban views.                               |
 
 #### Base Formulas
 
@@ -139,7 +139,6 @@ Put the tag inside the list. It is hidden in Reading view.
 
 ### Callouts
 
-
 ```markdown
 > [!polaroid] Polaroid 
 > ![[photograph.jpg]]
@@ -151,19 +150,18 @@ Put the tag inside the list. It is hidden in Reading view.
 > Omit the color metadata to use the purple default.
 ```
 
-
 | Group        | Types or metadata                                                                                                                            |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Other types  | `email`, `conversation`, `conversation-outline`, `conversation-minimalist`, `timeline`, `polaroid`                               |
 | Custom icon  | `[!lucide-icon\|custom-icon]`; add a color after `custom-icon` when needed                                                                |
 | Layout types | `blank`, `multi-column`                                                                                                                  |
-| Colors       | `gray`, `brown`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink`                                    |
+| Colors       | `gray`, `grey`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink`                                     |
 | Cleanup      | `no-bg`, `no-background`, `no-icon`, `no-title`, `blank`, `wide`, `black-and-white`, `b-w`                                   |
 | Floats       | `left`, `right`, `float-left`, `float-right`; sized forms: `float-left-small` / `float-right-small` (also `medium`, `large`) |
 | Timeline     | `horizontal`, `numbered`, `skip`                                                                                                       |
 | Email        | `sep`                                                                                                                                      |
 
-The image below shows Sea Slug-themed callouts in an assortment of colors, sizes, and arrangements. See also styling for the [Calendar](https://github.com/liamcain/obsidian-calendar-plugin) plugin at the bottom left. 
+The image below shows Sea Slug-themed callouts in an assortment of colors, sizes, and arrangements. See also styling for the [Calendar](https://github.com/liamcain/obsidian-calendar-plugin) plugin at the bottom left.
 
 ![Callout Colors](palettes/west-sea-light.png)
 
@@ -202,7 +200,7 @@ Alternative checkboxes use icons adapted from [Lucide](https://lucide.dev/) and 
 | `k`  | Key         | `w`  | Win       |                   |                 |
 | `u`  | Up          | `d`  | Down      |                   |                 |
 | `R`  | Rule        | `m`  | ???       |                   |                 |
-| `L`  | Love        |      |           |                   |                 |
+| `L`  | Love        |        |           |                   |                 |
 
 Checklist tags also color [Kanban](https://github.com/community-archive/obsidian-kanban) cards.
 

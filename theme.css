@@ -1660,8 +1660,6 @@ body {
   clear: left;
   margin-right: var(--float-inline-margin);
   text-align: right;
-
-  /* mirrors your desktop style */
 }
 
 .is-readable-line-width.markdown-preview-view .aside-right {
@@ -1786,8 +1784,14 @@ body {
   color: var(--text-muted);
 }
 
-.bases-group-heading {
+.bases-cards-group .bases-group-heading {
   margin-block: var(--size-4-1) var(--size-4-2);
+}
+
+.bases-table:not(:first-of-type) > .bases-group-heading {
+  line-height: calc(var(--bases-table-row-height) - 6px);
+  margin-top: -6px;
+  margin-bottom: -3px;
 }
 
 .fade-bases-header .bases-header {
