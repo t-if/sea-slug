@@ -1,1 +1,3 @@
-- Fixed dim images in dark mode.
+- Made compatibility adjustments for [Obsidian v. 1.16.2](https://obsidian.md/changelog/2026-12-22-desktop-v1.16.2/).
+- Scoped group heading margins specifically to Base card layouts.
+- Tightened vertical spacing between subsequent Base table groups.
